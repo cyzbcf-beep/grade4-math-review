@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四年级数学 · 1-5单元复习指南</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f5f4ed;
+    --ivory: #faf9f5;
+    --white: #ffffff;
+    --near-black: #141413;
+    --charcoal: #4d4c48;
+    --olive: #5e5d59;
+    --stone: #87867f;
+    --silver: #b0aea5;
+    --border-cream: #f0eee6;
+    --border-warm: #e8e6dc;
+    --dark-surface: #30302e;
+    --terracotta: #c96442;
+    --coral: #d97757;
+    --error: #b53333;
+    --focus: #3898ec;
+    --green: #5a8f5c;
+    --gold: #b8952e;
+    --blue: #4a7c96;
+    --purple: #7b5ea7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--parchment);
+    color: var(--near-black);
+    line-height: 1.6;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center; padding: 60px 24px 40px;
+    background: var(--parchment);
+    border-bottom: 1px solid var(--border-cream);
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', Georgia, 'Times New Roman', serif;
+    font-size: 36px; font-weight: 600; color: var(--near-black);
+    letter-spacing: -0.3px; line-height: 1.25;
+  }
+  .hero .sub {
+    margin-top: 10px; font-size: 15px; color: var(--stone);
+    font-weight: 400;
+  }
+  .hero .tags {
+    display: flex; justify-content: center; gap: 8px;
+    margin-top: 20px; flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 12px; font-weight: 500; padding: 5px 14px;
+    border-radius: 20px; letter-spacing: 0.3px;
+  }
+
+  .container { max-width: 880px; margin: 0 auto; padding: 32px 20px 80px; }
+
+  /* Unit card */
+  .unit {
+    background: var(--ivory);
+    border: 1px solid var(--border-cream);
+    border-radius: 12px; margin-bottom: 18px;
+    overflow: hidden;
+    box-shadow: 0px 1px 0px rgba(0,0,0,0.03);
+  }
+  .unit-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 24px; cursor: pointer; user-select: none;
+    transition: background 0.15s;
+  }
+  .unit-header:hover { background: rgba(0,0,0,0.015); }
+  .unit-header .dot {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Serif SC', Georgia, serif;
+    font-size: 20px; font-weight: 600; flex-shrink: 0;
+  }
+  .unit-header .info { flex: 1; }
+  .unit-header .info .label {
+    font-size: 11px; color: var(--stone); text-transform: uppercase;
+    letter-spacing: 1.2px; font-weight: 500;
+  }
+  .unit-header .info .title {
+    font-family: 'Noto Serif SC', Georgia, serif;
+    font-size: 20px; font-weight: 600; color: var(--near-black);
+    margin-top: 2px; line-height: 1.3;
+  }
+  .unit-header .info .note {
+    font-size: 13px; color: var(--olive); margin-top: 2px;
+  }
+  .unit-header .chevron {
+    color: var(--stone); font-size: 18px; transition: transform 0.3s;
+  }
+  .unit.open .unit-header .chevron { transform: rotate(90deg); }
+
+  .unit-body { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+  .unit.open .unit-body { max-height: 20000px; }
+  .unit-body-inner { padding: 0 24px 28px; }
+
+  /* Topic */
+  .topic { margin-bottom: 22px; }
+  .topic .topic-title {
+    font-family: 'Noto Serif SC', Georgia, serif;
+    font-size: 17px; font-weight: 600; margin-bottom: 10px;
+    padding-left: 14px; border-left: 3px solid;
+    color: var(--near-black);
+  }
+  .topic-items { padding-left: 16px; }
+  .topic-items .li {
+    font-size: 14px; color: var(--charcoal); margin-bottom: 5px;
+    display: flex; align-items: flex-start; gap: 8px; line-height: 1.55;
+  }
+  .topic-items .li .bullet {
+    width: 5px; height: 5px; border-radius: 50%;
+    margin-top: 8px; flex-shrink: 0; opacity: 0.7;
+  }
+  .formula {
+    background: rgba(0,0,0,0.04); padding: 1px 7px;
+    border-radius: 3px; font-family: 'Inter', monospace;
+    font-size: 13px; white-space: nowrap;
+  }
+  .highlight {
+    padding: 10px 16px; border-radius: 8px; margin-top: 14px;
+    font-size: 14px; font-weight: 500; line-height: 1.55;
+  }
+  .hl-warn {
+    background: rgba(201,100,66,0.06);
+    border-left: 3px solid var(--terracotta);
+    color: #8b3a24;
+  }
+  .hl-tip {
+    background: rgba(90,143,92,0.06);
+    border-left: 3px solid var(--green);
+    color: #3d633f;
+  }
+
+  /* Collapsible section (mistakes / test) */
+  .fold-section {
+    margin-top: 20px;
+    border: 1px solid var(--border-cream);
+    border-radius: 10px; overflow: hidden;
+  }
+  .fold-section .fold-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 18px; cursor: pointer; user-select: none;
+    font-size: 15px; font-weight: 600;
+    transition: background 0.15s;
+  }
+  .fold-section .fold-head:hover { background: rgba(0,0,0,0.02); }
+  .fold-section .fold-head .fold-chevron {
+    color: var(--stone); font-size: 14px; transition: transform 0.3s;
+  }
+  .fold-section.open .fold-head .fold-chevron { transform: rotate(90deg); }
+  .fold-section .fold-body {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+  }
+  .fold-section.open .fold-body { max-height: 10000px; }
+  .fold-section .fold-body-inner { padding: 0 18px 18px; }
+
+  /* mistakes specific */
+  .fold-mistakes .fold-head { background: rgba(201,100,66,0.04); color: var(--terracotta); }
+  .fold-mistakes { border-color: rgba(201,100,66,0.15); }
+  .err-item {
+    padding: 10px 0; border-bottom: 1px solid var(--border-cream);
+    font-size: 14px; line-height: 1.6;
+  }
+  .err-item:last-child { border-bottom: none; }
+  .err-item b { color: var(--near-black); }
+  .err-item .wrong { color: var(--error); text-decoration: line-through; margin-right: 4px; }
+  .err-item .right { color: var(--green); font-weight: 600; }
+
+  /* test specific */
+  .fold-test .fold-head { background: rgba(74,124,150,0.04); color: var(--blue); }
+  .fold-test { border-color: rgba(74,124,150,0.15); }
+  .quiz-item {
+    padding: 10px 0; border-bottom: 1px solid var(--border-cream);
+    font-size: 14px; line-height: 1.6;
+  }
+  .quiz-item:last-child { border-bottom: none; }
+  .quiz-item .q-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 6px;
+    background: rgba(74,124,150,0.12); color: var(--blue);
+    font-size: 12px; font-weight: 700; margin-right: 8px; flex-shrink: 0;
+    vertical-align: middle;
+  }
+  .ans-toggle {
+    font-size: 12px; color: var(--blue); cursor: pointer;
+    user-select: none; margin-top: 4px; display: inline-block;
+    font-weight: 500;
+  }
+  .ans-toggle:hover { text-decoration: underline; }
+  .ans-content {
+    display: none; margin-top: 8px; padding: 10px 14px;
+    background: rgba(74,124,150,0.04); border-radius: 8px;
+    font-size: 13px; color: #3a6070; line-height: 1.6;
+  }
+  .ans-content.show { display: block; }
+
+  /* 图形题 */
+  .graph-quiz {
+    padding: 10px 0; border-bottom: 1px solid var(--border-cream);
+    font-size: 14px; line-height: 1.6;
+  }
+  .graph-quiz:last-child { border-bottom: none; }
+  .graph-quiz .gq-body { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+  .graph-quiz .gq-svg {
+    background: var(--white); border: 1px solid var(--border-cream);
+    border-radius: 8px; padding: 8px; flex-shrink: 0;
+  }
+  .graph-quiz .gq-text { flex: 1; min-width: 200px; }
+  .graph-quiz .q-num { vertical-align: middle; }
+  .graph-quiz svg text { font-family: 'Inter','Noto Serif SC',sans-serif; }
+
+  /* 知识点插图 */
+  .illus {
+    margin: 14px 0 18px; padding: 14px 18px;
+    background: var(--white); border: 1px solid var(--border-cream);
+    border-radius: 10px; text-align: center;
+  }
+  .illus .illus-cap {
+    font-size: 12px; color: var(--stone); margin-top: 6px;
+  }
+  .illus svg text { font-family: 'Inter','Noto Serif SC',sans-serif; }
+
+  /* checklist */
+  .checklist {
+    margin-top: 36px;
+    background: var(--ivory); border: 1px solid var(--border-cream);
+    border-radius: 12px; padding: 28px;
+    border-left: 4px solid var(--gold);
+  }
+  .checklist h2 {
+    font-family: 'Noto Serif SC', Georgia, serif;
+    font-size: 20px; font-weight: 600; color: var(--near-black);
+    margin-bottom: 18px;
+  }
+  .chk-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--border-cream);
+    font-size: 14px; color: var(--charcoal);
+  }
+  .chk-item:last-child { border-bottom: none; }
+  .chk-item input[type="checkbox"] {
+    width: 17px; height: 17px; accent-color: var(--terracotta);
+    margin-top: 2px; flex-shrink: 0;
+  }
+
+  .footer {
+    text-align: center; padding: 32px; color: var(--stone);
+    font-size: 13px; border-top: 1px solid var(--border-cream);
+    margin-top: 20px;
+  }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 26px; }
+    .hero { padding: 40px 16px 28px; }
+    .unit-header { padding: 14px 16px; }
+    .unit-body-inner { padding: 0 16px 20px; }
+    .fold-body-inner { padding: 0 12px 14px; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .unit { border: 1px solid #ddd; break-inside: avoid; }
+    .unit-body { max-height: none !important; }
+    .fold-section .fold-body { max-height: none !important; }
+    .fold-section.open .fold-body { max-height: none !important; }
+    .unit-header { background: #fafafa; }
+    .hero { border-bottom-color: #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>四年级数学 · 核心知识点复习指南</h1>
+  <p class="sub">1–5 单元系统梳理 · 每单元含易错题 + 测试题 · 点击展开，再点折叠</p>
+  <div class="tags">
+    <span class="tag" style="background:rgba(201,100,66,0.08);color:var(--terracotta)">第一单元</span>
+    <span class="tag" style="background:rgba(184,149,46,0.08);color:var(--gold)">第二单元</span>
+    <span class="tag" style="background:rgba(90,143,92,0.08);color:var(--green)">第三单元</span>
+    <span class="tag" style="background:rgba(74,124,150,0.08);color:var(--blue)">第四单元</span>
+    <span class="tag" style="background:rgba(123,94,167,0.08);color:var(--purple)">第五单元</span>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ==================== UNIT 1 ==================== -->
+<div class="unit open">
+  <div class="unit-header" onclick="toggleUnit(this)">
+    <div class="dot" style="background:rgba(201,100,66,0.12);color:var(--terracotta)">一</div>
+    <div class="info">
+      <div class="label">Unit 1 · 计算基石</div>
+      <div class="title">四则运算法则与运算定律</div>
+      <div class="note">算得对 → 算得巧</div>
+    </div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="unit-body"><div class="unit-body-inner">
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--terracotta)">📏 基本运算法则</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--terracotta)"></span>混合运算顺序：<span class="formula">先乘除，后加减</span></div>
+        <div class="li"><span class="bullet" style="background:var(--terracotta)"></span>有括号：<span class="formula">先处理括号内运算</span>，从内层括号开始</div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--terracotta)">➕ 加减运算性质</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--terracotta)"></span>加法交换律 & 结合律：a+b = b+a；(a+b)+c = a+(b+c)</div>
+        <div class="li"><span class="bullet" style="background:var(--terracotta)"></span>减法性质：<span class="formula">a − (b + c) = a − b − c</span>；<span class="formula">a − (b − c) = a − b + c</span></div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--terracotta)">✖️ 乘法运算性质</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--terracotta)"></span>交换律 & 结合律 → 核心：<span class="formula">凑整（25×4=100，125×8=1000）</span></div>
+        <div class="li"><span class="bullet" style="background:var(--terracotta)"></span>分配律：<span class="formula">a×(b±c) = a×b ± a×c</span></div>
+        <div class="li"><span class="bullet" style="background:var(--terracotta)"></span>重点掌握：逆向提取公因数 ↔ 拆分分配 <b>双向运用</b></div>
+        <div class="li"><span class="bullet" style="background:var(--terracotta)"></span>拆分法：如 <span class="formula">25×32 = 25×4×8 = 100×8 = 800</span></div>
+      </div>
+    </div>
+
+    <div class="illus">
+      <svg width="500" height="120" viewBox="0 0 500 120">
+        <text x="250" y="16" text-anchor="middle" font-size="12" fill="#5e5d59" font-weight="600">乘法分配律：a × (b + c) = a×b + a×c</text>
+        <!-- rectangle model: a high, (b+c) wide -->
+        <rect x="30" y="30" width="180" height="70" fill="none" stroke="#c96442" stroke-width="2" rx="2"/>
+        <text x="120" y="70" text-anchor="middle" font-size="12" fill="#c96442" font-weight="600">a × (b+c)</text>
+        <text x="210" y="70" text-anchor="middle" font-size="18" fill="#141413">=</text>
+        <!-- split: a×b + a×c -->
+        <rect x="240" y="30" width="90" height="70" fill="rgba(201,100,66,0.08)" stroke="#c96442" stroke-width="1.5" rx="2"/>
+        <text x="285" y="70" text-anchor="middle" font-size="11" fill="#c96442">a×b</text>
+        <rect x="330" y="30" width="90" height="70" fill="rgba(201,100,66,0.04)" stroke="#c96442" stroke-width="1.5" rx="2"/>
+        <text x="375" y="70" text-anchor="middle" font-size="11" fill="#c96442">a×c</text>
+        <!-- arrow between rectangles --></svg>
+      <div class="illus-cap">一个大矩形面积 = 两个小矩形面积之和</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--terracotta)">➗ 除法性质</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--terracotta)"></span>除法运算性质：<span class="formula">a÷(b×c) = a÷b÷c</span>（简化连除）</div>
+        <div class="li"><span class="bullet" style="background:var(--terracotta)"></span>商不变性质：<span class="formula">a÷b = (a×c)÷(b×c)</span>，前提 <span class="formula">c ≠ 0</span></div>
+        <div class="li"><span class="bullet" style="background:var(--terracotta)"></span>分拆技巧：末尾带"0"数字，用性质拆分简化</div>
+      </div>
+    </div>
+
+    <div class="highlight hl-warn">⚠️ 应用题核心策略：<b>先找数量关系</b>，拒绝盲目列式！理清数据间的逻辑纽带。</div>
+
+    <div class="illus">
+      <svg width="520" height="110" viewBox="0 0 520 110">
+        <text x="260" y="18" text-anchor="middle" font-size="12" fill="#5e5d59" font-weight="600">运算顺序口诀</text>
+        <!-- flow -->
+        <rect x="10" y="35" width="120" height="50" fill="rgba(201,100,66,0.08)" stroke="#c96442" stroke-width="1.2" rx="6"/>
+        <text x="70" y="55" text-anchor="middle" font-size="11" fill="#c96442" font-weight="600">有括号？</text><text x="70" y="72" text-anchor="middle" font-size="10" fill="#8b3a24">先算括号内</text>
+        <text x="140" y="65" font-size="16" fill="#141413">→</text>
+        <rect x="160" y="35" width="120" height="50" fill="rgba(201,100,66,0.04)" stroke="#c96442" stroke-width="1.2" rx="6"/>
+        <text x="220" y="55" text-anchor="middle" font-size="11" fill="#c96442" font-weight="600">乘除？</text><text x="220" y="72" text-anchor="middle" font-size="10" fill="#8b3a24">从左到右算乘除</text>
+        <text x="290" y="65" font-size="16" fill="#141413">→</text>
+        <rect x="310" y="35" width="120" height="50" fill="rgba(201,100,66,0.04)" stroke="#c96442" stroke-width="1.2" rx="6"/>
+        <text x="370" y="55" text-anchor="middle" font-size="11" fill="#c96442" font-weight="600">加减</text><text x="370" y="72" text-anchor="middle" font-size="10" fill="#8b3a24">最后算加减</text>
+        <!-- 凑整 box -->
+        <rect x="440" y="35" width="70" height="50" fill="rgba(90,143,92,0.08)" stroke="#5a8f5c" stroke-width="1.2" rx="6"/>
+        <text x="475" y="55" text-anchor="middle" font-size="10" fill="#5a8f5c" font-weight="600">凑整法</text><text x="475" y="72" text-anchor="middle" font-size="9" fill="#3d633f">25×4 125×8</text>
+      </svg>
+      <div class="illus-cap">括号→乘除→加减，同级从左到右；巧用凑整简化计算</div>
+    </div>
+
+    <!-- 易错题 折叠 -->
+    <div class="fold-section fold-mistakes">
+      <div class="fold-head" onclick="toggleFold(this)"><span class="fold-chevron">▶</span> ⚠️ 易错题（6道）—— 这些坑你跳过吗？</div>
+      <div class="fold-body"><div class="fold-body-inner">
+        <div class="err-item"><b>1.</b> 125×8÷125×8 = ？<br><span class="wrong">错解：1000÷1000 = 1</span><span class="right">✓ 正解：同级运算从左到右 → 125÷125×8×8 = 64</span></div>
+        <div class="err-item"><b>2.</b> 25×(4+8) = ？<br><span class="wrong">错解：25×4+8 = 108</span><span class="right">✓ 正解：25×4+25×8 = 100+200 = 300（每项都要配）</span></div>
+        <div class="err-item"><b>3.</b> 480÷(12+8) = 480÷12+480÷8 = 100？<br><span class="wrong">除法没有分配律！</span><span class="right">✓ 正解：480÷20 = 24（先算括号！）</span></div>
+        <div class="err-item"><b>4.</b> 25×32×125 = ？<br><span class="wrong">错解：直接硬算，容易出错</span><span class="right">✓ 正解：拆成 (25×4)×(8×125) = 100×1000 = 100000</span></div>
+        <div class="err-item"><b>5.</b> 360÷45 = ？<br><span class="wrong">错解：直接除，算得很慢</span><span class="right">✓ 正解：360÷45 = 360÷9÷5 = 40÷5 = 8</span></div>
+        <div class="err-item"><b>6.</b> 99×57 = ？<br><span class="wrong">错解：硬算 99×57</span><span class="right">✓ 正解：99×57 = 100×57−57 = 5700−57 = 5643</span></div>
+      </div></div>
+    </div>
+
+    <!-- 测试题 折叠 -->
+    <div class="fold-section fold-test">
+      <div class="fold-head" onclick="toggleFold(this)"><span class="fold-chevron">▶</span> ✏️ 测试题（5道·点击答案展开解析）</div>
+      <div class="fold-body"><div class="fold-body-inner">
+        <div class="quiz-item"><span class="q-num">1</span>简便计算：<b>99×36 + 36</b><br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">= (99+1)×36 = 100×36 = <b>3600</b>（逆向提取公因数）</div></div>
+        <div class="quiz-item"><span class="q-num">2</span>脱式计算：<b>480 ÷ [(32+16) × 2]</b><br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">= 480 ÷ [48×2] = 480 ÷ 96 = <b>5</b></div></div>
+        <div class="quiz-item"><span class="q-num">3</span>简便计算：<b>25×32×125</b><br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">= 25×4×8×125 = (25×4)×(8×125) = 100×1000 = <b>100000</b></div></div>
+        <div class="quiz-item"><span class="q-num">4</span>简便计算：<b>125×(80+8)</b><br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">= 125×80+125×8 = 10000+1000 = <b>11000</b>（正向分配律）</div></div>
+        <div class="quiz-item"><span class="q-num">5</span>判断对错并改正：<b>360÷(18+12) = 360÷18+360÷12</b><br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content"><b>错。</b>除法没有分配律。正确：360÷(18+12) = 360÷30 = <b>12</b></div></div>
+      </div></div>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ==================== UNIT 2 ==================== -->
+<div class="unit">
+  <div class="unit-header" onclick="toggleUnit(this)">
+    <div class="dot" style="background:rgba(184,149,46,0.12);color:var(--gold)">二</div>
+    <div class="info">
+      <div class="label">Unit 2 · 数域精细化</div>
+      <div class="title">小数的意义、比较与运算</div>
+      <div class="note">黄金法则：<b>补"0"对齐</b></div>
+    </div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="unit-body"><div class="unit-body-inner">
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--gold)">🔢 计数单位</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--gold)"></span><span class="formula">0.1 → 0.01 → 0.001 → 0.0001 → …</span> 相邻单位进率是 10</div>
+        <div class="li"><span class="bullet" style="background:var(--gold)"></span>十分之一 = 0.1，百分之一 = 0.01，千分之一 = 0.001</div>
+      </div>
+    </div>
+
+    <div class="illus">
+      <svg width="500" height="140" viewBox="0 0 500 140">
+        <text x="250" y="15" text-anchor="middle" font-size="12" fill="#5e5d59" font-weight="600">小数数位顺序表</text>
+        <rect x="15" y="26" width="70" height="26" fill="rgba(184,149,46,0.08)" stroke="#d1cfc5"/><text x="50" y="44" text-anchor="middle" font-size="10" fill="#141413" font-weight="600">整数部分</text>
+        <rect x="85" y="26" width="60" height="26" fill="rgba(184,149,46,0.05)" stroke="#d1cfc5"/><text x="115" y="44" text-anchor="middle" font-size="10" fill="#5e5d59">个位</text>
+        <rect x="145" y="26" width="30" height="26" fill="#faf9f5" stroke="#b8952e" stroke-width="1.5"/><text x="160" y="44" text-anchor="middle" font-size="12" fill="#b8952e" font-weight="600">.</text>
+        <rect x="175" y="26" width="295" height="26" fill="rgba(184,149,46,0.08)" stroke="#d1cfc5"/><text x="322" y="44" text-anchor="middle" font-size="10" fill="#141413" font-weight="600">小数部分</text>
+        <rect x="175" y="52" width="73" height="28" fill="rgba(184,149,46,0.05)" stroke="#d1cfc5"/><text x="212" y="71" text-anchor="middle" font-size="10" fill="#5e5d59">十分位 0.1</text>
+        <rect x="248" y="52" width="73" height="28" fill="rgba(184,149,46,0.05)" stroke="#d1cfc5"/><text x="285" y="71" text-anchor="middle" font-size="10" fill="#5e5d59">百分位 0.01</text>
+        <rect x="321" y="52" width="73" height="28" fill="rgba(184,149,46,0.05)" stroke="#d1cfc5"/><text x="358" y="71" text-anchor="middle" font-size="10" fill="#5e5d59">千分位 0.001</text>
+        <rect x="394" y="52" width="76" height="28" fill="rgba(184,149,46,0.05)" stroke="#d1cfc5"/><text x="432" y="71" text-anchor="middle" font-size="10" fill="#5e5d59">万分位 0.0001</text>
+        <!-- number line -->
+        <text x="250" y="108" text-anchor="middle" font-size="11" fill="#5e5d59">大小比较：在数轴上位置越靠右 → 数值越大</text>
+      </svg>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--gold)">📊 小数大小比较</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--gold)"></span>① <b>从高位排比</b>：整数部分 → 十分位 → 百分位 → …</div>
+        <div class="li"><span class="bullet" style="background:var(--gold)"></span>② <b>每位对齐</b>：确保同数位比较</div>
+        <div class="li"><span class="bullet" style="background:var(--gold)"></span>③ <b>数位补足</b>：不足处用"0"补足，使长度一致</div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--gold)">📍 小数点移动</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--gold)"></span>右移 → 数变大（×10/×100/×1000…）；左移 → 数变小（÷10/÷100…）</div>
+        <div class="li"><span class="bullet" style="background:var(--gold)"></span>熟练掌握单位换算：1米=100厘米，1千克=1000克，1元=10角=100分</div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--gold)">🧮 小数加减法（高频失分区）</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--gold)"></span>规范：<b>必须列竖式</b>，小数点对齐</div>
+        <div class="li"><span class="bullet" style="background:var(--gold)"></span>原则：数位不足用<b>"0"补足</b>，退位借位要标记</div>
+      </div>
+    </div>
+
+    <div class="highlight hl-warn">🚫 禁令：<b>严禁口算！</b>所有练习与考试必须保留清晰的竖式痕迹。</div>
+
+    <div class="fold-section fold-mistakes">
+      <div class="fold-head" onclick="toggleFold(this)"><span class="fold-chevron">▶</span> ⚠️ 易错题（8道·含图形题）</div>
+      <div class="fold-body"><div class="fold-body-inner">
+
+        <div class="graph-quiz">
+          <div class="gq-body">
+            <div class="gq-svg">
+              <svg width="320" height="90" viewBox="0 0 320 90">
+                <text x="160" y="18" text-anchor="middle" font-size="11" fill="#5e5d59">比较 0.7 和 0.699——谁大？</text>
+                <!-- Number line -->
+                <line x1="20" y1="50" x2="300" y2="50" stroke="#141413" stroke-width="1.5"/>
+                <polygon points="296,47 300,50 296,53" fill="#141413"/>
+                <!-- ticks -->
+                <line x1="20" y1="50" x2="20" y2="55" stroke="#141413"/><text x="20" y="68" text-anchor="middle" font-size="10" fill="#87867f">0.69</text>
+                <line x1="80" y1="50" x2="80" y2="55" stroke="#141413"/><text x="80" y="68" text-anchor="middle" font-size="10" fill="#87867f">0.695</text>
+                <line x1="140" y1="50" x2="140" y2="55" stroke="#141413"/><text x="140" y="68" text-anchor="middle" font-size="10" fill="#141413" font-weight="600">0.699</text>
+                <line x1="200" y1="50" x2="200" y2="62" stroke="#141413" stroke-width="2"/><text x="200" y="78" text-anchor="middle" font-size="11" fill="#141413" font-weight="700">0.7</text>
+                <line x1="260" y1="50" x2="260" y2="55" stroke="#141413"/><text x="260" y="68" text-anchor="middle" font-size="10" fill="#87867f">0.71</text>
+                <!-- Points -->
+                <circle cx="140" cy="50" r="4" fill="#b53333"/><text x="140" y="42" text-anchor="middle" font-size="10" fill="#b53333">0.699</text>
+                <circle cx="200" cy="50" r="4" fill="#5a8f5c"/><text x="200" y="40" text-anchor="middle" font-size="11" fill="#5a8f5c" font-weight="700">0.7 ✓</text>
+              </svg>
+            </div>
+            <div class="gq-text">
+              <span class="err-item" style="border:none;padding:0"><b>1.</b> 比较 0.7 和 0.699<br><span class="wrong">错解：0.699 > 0.7（以为数字多就大）</span><br><span class="right">✓ 数轴上 0.7=0.700 在 0.699 右边 → 0.7更大。补0对齐！</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="graph-quiz">
+          <div class="gq-body">
+            <div class="gq-svg">
+              <svg width="300" height="130" viewBox="0 0 300 130">
+                <text x="150" y="16" text-anchor="middle" font-size="11" fill="#5e5d59">竖式对齐：3.56 − 0.6</text>
+                <!-- wrong -->
+                <text x="80" y="38" text-anchor="middle" font-size="10" fill="#b53333" font-weight="600">✗ 错误对齐（末尾对齐）</text>
+                <text x="65" y="62" text-anchor="end" font-size="14" fill="#b53333" font-family="monospace">3.56</text>
+                <text x="65" y="80" text-anchor="end" font-size="14" fill="#b53333" font-family="monospace">−0.6</text>
+                <line x1="30" y1="84" x2="95" y2="84" stroke="#b53333" stroke-width="1"/>
+                <text x="65" y="102" text-anchor="end" font-size="14" fill="#b53333" font-family="monospace">3.50</text>
+                <!-- right -->
+                <text x="230" y="38" text-anchor="middle" font-size="10" fill="#5a8f5c" font-weight="600">✓ 正确对齐（小数点对齐）</text>
+                <text x="215" y="62" text-anchor="end" font-size="14" fill="#5a8f5c" font-family="monospace">3.56</text>
+                <text x="215" y="80" text-anchor="end" font-size="14" fill="#5a8f5c" font-family="monospace">−0.60</text>
+                <line x1="180" y1="84" x2="245" y2="84" stroke="#5a8f5c" stroke-width="1"/>
+                <text x="215" y="102" text-anchor="end" font-size="14" fill="#5a8f5c" font-family="monospace" font-weight="700">2.96</text>
+              </svg>
+            </div>
+            <div class="gq-text">
+              <span class="err-item" style="border:none;padding:0"><b>2.</b> 3.56 − 0.6 = ？<br><span class="wrong">错解：末尾对齐 → 3.50</span><br><span class="right">✓ 小数点对齐！3.56−0.60=2.96（百分位减百分位）</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="err-item"><b>3.</b> 5米3厘米 = ？米<br><span class="wrong">错解：5.3米</span><span class="right">✓ 正解：3厘米=0.03米 → 5.03米</span></div>
+        <div class="err-item"><b>4.</b> 0.8+0.05 = ？<br><span class="wrong">错解：0.8+0.05 = 0.13（对错位）</span><span class="right">✓ 正解：0.80+0.05 = 0.85（补0对齐）</span></div>
+        <div class="err-item"><b>5.</b> 把 3.05 扩大 100 倍<br><span class="wrong">错解：3.05×100 = 3.0500</span><span class="right">✓ 正解：小数点右移两位 → 305</span></div>
+        <div class="err-item"><b>6.</b> 7.3 + 9.68 竖式对位<br><span class="wrong">错解：7.3 和 9.68 的末尾对齐</span><span class="right">✓ 正解：小数点对齐 → 7.30+9.68 = 16.98</span></div>
+        <div class="err-item"><b>7.</b> 单位换算：1.5小时 = ？分钟<br><span class="wrong">错解：1.5小时 = 150分钟</span><span class="right">✓ 正解：1小时=60分钟，0.5小时=30分钟 → 1.5h=90分钟（不是十进制！）</span></div>
+        <div class="err-item"><b>8.</b> 3.6的小数点向左移一位 → ？<br><span class="wrong">错解：36（方向搞反了）</span><span class="right">✓ 正解：左移=缩小 → 0.36</span></div>
+
+      </div></div>
+    </div>
+
+    <div class="fold-section fold-test">
+      <div class="fold-head" onclick="toggleFold(this)"><span class="fold-chevron">▶</span> ✏️ 测试题（5道·点击答案展开）</div>
+      <div class="fold-body"><div class="fold-body-inner">
+        <div class="quiz-item"><span class="q-num">1</span>竖式计算：<b>10 − 3.76</b><br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">对齐小数点：10.00 − 3.76 = <b>6.24</b>（整数补小数点和0再减）</div></div>
+        <div class="quiz-item"><span class="q-num">2</span>从小到大排列：<b>0.58、0.579、0.6、0.583</b><br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">补0对齐 → 0.580, 0.579, 0.600, 0.583 → <b>0.579 < 0.58 < 0.583 < 0.6</b></div></div>
+        <div class="quiz-item"><span class="q-num">3</span><b>3.05 千米 = (　)千米(　)米</b><br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">3.05千米 = <b>3千米50米</b>（0.05千米=50米）</div></div>
+        <div class="quiz-item"><span class="q-num">4</span>竖式计算：<b>7.3 + 9.68</b><br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">7.30 + 9.68 = <b>16.98</b>（7.3补0→7.30，小数点对齐）</div></div>
+        <div class="quiz-item"><span class="q-num">5</span>判断：<b>"小数点的末尾添上0或去掉0，小数的大小不变。"</b> 对吗？<br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content"><b>对。</b>这是小数的基本性质。例如 0.5 = 0.50 = 0.500。但注意：是"小数部分的末尾"，不是"小数点后面随便加"。</div></div>
+      </div></div>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ==================== UNIT 3 ==================== -->
+<div class="unit">
+  <div class="unit-header" onclick="toggleUnit(this)">
+    <div class="dot" style="background:rgba(90,143,92,0.12);color:var(--green)">三</div>
+    <div class="info">
+      <div class="label">Unit 3 · 数据可视化</div>
+      <div class="title">折线统计图的判读与绘制</div>
+      <div class="note">灵魂：反映<b>变化情况</b></div>
+    </div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="unit-body"><div class="unit-body-inner">
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--green)">📈 趋势判读逻辑</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--green)"></span>折线<b>越陡</b> → 变化<b>越快</b></div>
+        <div class="li"><span class="bullet" style="background:var(--green)"></span>折线<b>平缓</b> → 变化<b>较慢</b></div>
+        <div class="li"><span class="bullet" style="background:var(--green)"></span>水平直线 → 数据<b>持平</b>，无变化</div>
+        <div class="li"><span class="bullet" style="background:var(--green)"></span>折线<b>上升</b> → 数据增大；折线<b>下降</b> → 数据减小</div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--green)">✏️ 绘制规范五要素</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--green)"></span>① <b>标题</b>：准确概括图表内容</div>
+        <div class="li"><span class="bullet" style="background:var(--green)"></span>② <b>轴标</b>：明确横轴（时间/类别）与纵轴（数值+单位）</div>
+        <div class="li"><span class="bullet" style="background:var(--green)"></span>③ <b>等间距分布</b>：坐标刻度均匀</div>
+        <div class="li"><span class="bullet" style="background:var(--green)"></span>④ <b>数据标注</b>：描点位置标注具体数值</div>
+        <div class="li"><span class="bullet" style="background:var(--green)"></span>⑤ <b>波浪线</b>：起始值较大时，用波浪线表示省略</div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--green)">🆚 与条形统计图的区别</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--green)"></span>条形统计图 → 反映<b>数量的多少</b></div>
+        <div class="li"><span class="bullet" style="background:var(--green)"></span>折线统计图 → 反映<b>数量的变化趋势</b></div>
+      </div>
+    </div>
+
+    <div class="illus">
+      <svg width="500" height="170" viewBox="0 0 500 170">
+        <text x="250" y="14" text-anchor="middle" font-size="12" fill="#5e5d59" font-weight="600">折线统计图 vs 条形统计图</text>
+        <!-- line chart (left) -->
+        <text x="140" y="32" text-anchor="middle" font-size="10" fill="#5a8f5c" font-weight="600">折线图：看变化趋势</text>
+        <line x1="30" y1="40" x2="30" y2="150" stroke="#e8e6dc"/><line x1="30" y1="150" x2="240" y2="150" stroke="#e8e6dc"/>
+        <polyline points="60,120 110,100 160,115 210,75" fill="none" stroke="#5a8f5c" stroke-width="2"/>
+        <circle cx="60" cy="120" r="3" fill="#5a8f5c"/><circle cx="110" cy="100" r="3" fill="#5a8f5c"/><circle cx="160" cy="115" r="3" fill="#5a8f5c"/><circle cx="210" cy="75" r="3" fill="#5a8f5c"/>
+        <text x="60" y="162" text-anchor="middle" font-size="8" fill="#87867f">1月</text><text x="110" y="162" text-anchor="middle" font-size="8" fill="#87867f">2月</text><text x="160" y="162" text-anchor="middle" font-size="8" fill="#87867f">3月</text><text x="210" y="162" text-anchor="middle" font-size="8" fill="#87867f">4月</text>
+        <!-- bar chart (right) -->
+        <text x="380" y="32" text-anchor="middle" font-size="10" fill="#4a7c96" font-weight="600">条形图：看数量多少</text>
+        <line x1="270" y1="40" x2="270" y2="150" stroke="#e8e6dc"/><line x1="270" y1="150" x2="480" y2="150" stroke="#e8e6dc"/>
+        <rect x="295" y="130" width="25" height="20" fill="rgba(74,124,150,0.5)" stroke="#4a7c96"/>
+        <rect x="335" y="115" width="25" height="35" fill="rgba(74,124,150,0.5)" stroke="#4a7c96"/>
+        <rect x="375" y="100" width="25" height="50" fill="rgba(74,124,150,0.5)" stroke="#4a7c96"/>
+        <rect x="415" y="85" width="25" height="65" fill="rgba(74,124,150,0.5)" stroke="#4a7c96"/>
+        <text x="308" y="162" text-anchor="middle" font-size="8" fill="#87867f">一班</text><text x="348" y="162" text-anchor="middle" font-size="8" fill="#87867f">二班</text><text x="388" y="162" text-anchor="middle" font-size="8" fill="#87867f">三班</text><text x="428" y="162" text-anchor="middle" font-size="8" fill="#87867f">四班</text>
+      </svg>
+      <div class="illus-cap">折线看趋势（随时间变化） · 条形比多少（不同类别比较）</div>
+    </div>
+
+    <div class="fold-section fold-mistakes">
+      <div class="fold-head" onclick="toggleFold(this)"><span class="fold-chevron">▶</span> ⚠️ 易错题（5道）</div>
+      <div class="fold-body"><div class="fold-body-inner">
+        <div class="err-item"><b>1.</b> "折线越陡→数据越大"<br><span class="wrong">混淆"变化快"与"数值大"</span><span class="right">✓ 正解：折线陡 = 变化<b>快</b>（升降幅度大）；线<b>高</b> = 数值大</span></div>
+        <div class="err-item"><b>2.</b> 画图漏要素<br><span class="wrong">标题没写 / 轴标缺失 / 没标数据</span><span class="right">✓ 正解：五要素一个不能少</span></div>
+        <div class="err-item"><b>3.</b> 不看纵轴单位就判读<br><span class="wrong">默认每格 = 1</span><span class="right">✓ 正解：先确认每格代表的实际数值</span></div>
+        <div class="err-item"><b>4.</b> 混淆条形图和折线图的功能<br><span class="wrong">用折线图比较各班人数</span><span class="right">✓ 正解：比大小用条形图，看趋势用折线图</span></div>
+        <div class="err-item"><b>5.</b> 描点后忘记连线<br><span class="wrong">只点了点，没连成线</span><span class="right">✓ 正解：描点后必须按顺序连线，折线统计图的"线"是关键</span></div>
+      </div></div>
+    </div>
+
+    <div class="fold-section fold-test">
+      <div class="fold-head" onclick="toggleFold(this)"><span class="fold-chevron">▶</span> ✏️ 测试题（5道·含图形题·点击答案展开）</div>
+      <div class="fold-body"><div class="fold-body-inner">
+
+        <div class="graph-quiz">
+          <div class="gq-body">
+            <div class="gq-svg">
+              <svg width="340" height="200" viewBox="0 0 340 200">
+                <!-- grid -->
+                <line x1="50" y1="20" x2="50" y2="170" stroke="#e8e6dc" stroke-width="1"/>
+                <line x1="50" y1="170" x2="320" y2="170" stroke="#e8e6dc" stroke-width="1"/>
+                <!-- y-axis labels -->
+                <text x="38" y="174" text-anchor="end" font-size="10" fill="#87867f">0</text>
+                <text x="38" y="144" text-anchor="end" font-size="10" fill="#87867f">10</text>
+                <text x="38" y="114" text-anchor="end" font-size="10" fill="#87867f">20</text>
+                <text x="38" y="84" text-anchor="end" font-size="10" fill="#87867f">30</text>
+                <text x="38" y="54" text-anchor="end" font-size="10" fill="#87867f">40</text>
+                <text x="38" y="24" text-anchor="end" font-size="10" fill="#87867f">50</text>
+                <!-- y ticks -->
+                <line x1="46" y1="170" x2="50" y2="170" stroke="#d1cfc5"/><line x1="46" y1="140" x2="50" y2="140" stroke="#d1cfc5"/><line x1="46" y1="110" x2="50" y2="110" stroke="#d1cfc5"/><line x1="46" y1="80" x2="50" y2="80" stroke="#d1cfc5"/><line x1="46" y1="50" x2="50" y2="50" stroke="#d1cfc5"/>
+                <!-- x-axis labels -->
+                <text x="90" y="188" text-anchor="middle" font-size="10" fill="#87867f">周一</text>
+                <text x="135" y="188" text-anchor="middle" font-size="10" fill="#87867f">周二</text>
+                <text x="180" y="188" text-anchor="middle" font-size="10" fill="#87867f">周三</text>
+                <text x="225" y="188" text-anchor="middle" font-size="10" fill="#87867f">周四</text>
+                <text x="270" y="188" text-anchor="middle" font-size="10" fill="#87867f">周五</text>
+                <!-- data line: 15→22→18→30→26 (mapped to y: 170-15*3=125, 170-22*3=104, 170-18*3=116, 170-30*3=80, 170-26*3=92) -->
+                <polyline points="90,125 135,104 180,116 225,80 270,92" fill="none" stroke="#c96442" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- data points -->
+                <circle cx="90" cy="125" r="4" fill="#c96442"/><text x="90" y="119" text-anchor="middle" font-size="11" fill="#141413" font-weight="600">15</text>
+                <circle cx="135" cy="104" r="4" fill="#c96442"/><text x="135" y="98" text-anchor="middle" font-size="11" fill="#141413" font-weight="600">22</text>
+                <circle cx="180" cy="116" r="4" fill="#c96442"/><text x="180" y="110" text-anchor="middle" font-size="11" fill="#141413" font-weight="600">18</text>
+                <circle cx="225" cy="80" r="4" fill="#c96442"/><text x="225" y="74" text-anchor="middle" font-size="11" fill="#141413" font-weight="600">30</text>
+                <circle cx="270" cy="92" r="4" fill="#c96442"/><text x="270" y="86" text-anchor="middle" font-size="11" fill="#141413" font-weight="600">26</text>
+                <text x="170" y="12" text-anchor="middle" font-size="12" fill="#5e5d59" font-weight="600">某城市一周气温变化（℃）</text>
+              </svg>
+            </div>
+            <div class="gq-text">
+              <span class="q-num">1</span><b>观察上图</b>：哪两天的气温<b>上升最快</b>？<br>
+              <span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span>
+              <div class="ans-content">周四气温最高（30℃），但从<b>周三(18℃)→周四(30℃)</b>这一段折线最陡，上升了12℃，变化最快。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="graph-quiz">
+          <div class="gq-body">
+            <div class="gq-svg">
+              <svg width="340" height="200" viewBox="0 0 340 200">
+                <line x1="50" y1="20" x2="50" y2="170" stroke="#e8e6dc" stroke-width="1"/>
+                <line x1="50" y1="170" x2="320" y2="170" stroke="#e8e6dc" stroke-width="1"/>
+                <text x="38" y="174" text-anchor="end" font-size="10" fill="#87867f">0</text><text x="38" y="144" text-anchor="end" font-size="10" fill="#87867f">5</text><text x="38" y="114" text-anchor="end" font-size="10" fill="#87867f">10</text><text x="38" y="84" text-anchor="end" font-size="10" fill="#87867f">15</text><text x="38" y="54" text-anchor="end" font-size="10" fill="#87867f">20</text>
+                <text x="90" y="188" text-anchor="middle" font-size="10" fill="#87867f">第1天</text><text x="153" y="188" text-anchor="middle" font-size="10" fill="#87867f">第2天</text><text x="216" y="188" text-anchor="middle" font-size="10" fill="#87867f">第3天</text><text x="279" y="188" text-anchor="middle" font-size="10" fill="#87867f">第4天</text>
+                <!-- data: 8→8→8→8 -->
+                <polyline points="90,122 153,122 216,122 279,122" fill="none" stroke="#4a7c96" stroke-width="2.5"/>
+                <circle cx="90" cy="122" r="3.5" fill="#4a7c96"/><circle cx="153" cy="122" r="3.5" fill="#4a7c96"/><circle cx="216" cy="122" r="3.5" fill="#4a7c96"/><circle cx="279" cy="122" r="3.5" fill="#4a7c96"/>
+                <text x="90" y="116" text-anchor="middle" font-size="10" fill="#4a7c96">8</text><text x="153" y="116" text-anchor="middle" font-size="10" fill="#4a7c96">8</text><text x="216" y="116" text-anchor="middle" font-size="10" fill="#4a7c96">8</text><text x="279" y="116" text-anchor="middle" font-size="10" fill="#4a7c96">8</text>
+              </svg>
+            </div>
+            <div class="gq-text">
+              <span class="q-num">2</span><b>看图回答</b>：这条折线是水平的，说明什么？如果某一段折线<b>下降且很陡</b>，又说明什么？<br>
+              <span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span>
+              <div class="ans-content">水平直线 → 数据<b>保持不变</b>。下降且陡 → 数据<b>快速减少</b>（下降幅度大、速度快）。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-item"><span class="q-num">3</span>说出折线统计图必须包含的<b>5个要素</b>。<br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">①标题 ②横轴标签+纵轴标签（含单位） ③坐标刻度等间距 ④数据点标注数值 ⑤起始值较大时用波浪线省略</div></div>
+        <div class="quiz-item"><span class="q-num">4</span>比较各班人数，用条形图还是折线图？为什么？<br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content"><b>条形图。</b>比较数量的多少用条形图；看随时间的变化趋势用折线图。</div></div>
+        <div class="quiz-item"><span class="q-num">5</span>判断："折线越高，变化越快。"<br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content"><b>错。</b>折线高=数值大（与变化快慢无关）。折线<b>陡</b>=变化快。</div></div>
+
+      </div></div>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ==================== UNIT 4 ==================== -->
+<div class="unit">
+  <div class="unit-header" onclick="toggleUnit(this)">
+    <div class="dot" style="background:rgba(74,124,150,0.12);color:var(--blue)">四</div>
+    <div class="info">
+      <div class="label">Unit 4 · 几何精确</div>
+      <div class="title">几何基础 —— 垂直与平行</div>
+      <div class="note">作图 = 精确度考验</div>
+    </div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="unit-body"><div class="unit-body-inner">
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--blue)">⊥ 垂直</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--blue)"></span>两条直线相交成<b>直角</b>时，它们互相垂直</div>
+        <div class="li"><span class="bullet" style="background:var(--blue)"></span>用三角尺画垂线，必须标注直角符号 ∟</div>
+        <div class="li"><span class="bullet" style="background:var(--blue)"></span>点到直线的距离：<b>垂线段最短</b></div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--blue)">∥ 平行</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--blue)"></span><b>同一平面内</b>不相交的两条直线互相平行</div>
+        <div class="li"><span class="bullet" style="background:var(--blue)"></span>若两直线同时垂直于第三条直线，则它们互相平行</div>
+        <div class="li"><span class="bullet" style="background:var(--blue)"></span>平行线间的距离处处相等</div>
+      </div>
+    </div>
+
+    <div class="illus">
+      <svg width="500" height="135" viewBox="0 0 500 135">
+        <text x="250" y="14" text-anchor="middle" font-size="12" fill="#5e5d59" font-weight="600">垂直与平行 · 一图看懂</text>
+        <text x="130" y="34" text-anchor="middle" font-size="10" fill="#c96442" font-weight="600">⊥ 垂直</text>
+        <line x1="65" y1="110" x2="195" y2="110" stroke="#141413" stroke-width="2"/><line x1="130" y1="110" x2="130" y2="55" stroke="#141413" stroke-width="2"/>
+        <rect x="130" y="96" width="14" height="14" fill="none" stroke="#141413" stroke-width="1.5"/>
+        <text x="130" y="48" text-anchor="middle" font-size="9" fill="#5e5d59">相交成90°</text>
+        <text x="370" y="34" text-anchor="middle" font-size="10" fill="#4a7c96" font-weight="600">∥ 平行</text>
+        <line x1="305" y1="72" x2="435" y2="72" stroke="#141413" stroke-width="2"/><text x="445" y="76" font-size="11" fill="#141413" font-weight="600">L₁</text>
+        <line x1="305" y1="95" x2="435" y2="95" stroke="#141413" stroke-width="2"/><text x="445" y="99" font-size="11" fill="#141413" font-weight="600">L₂</text>
+        <text x="370" y="68" text-anchor="middle" font-size="9" fill="#4a7c96">距离相等</text><text x="370" y="120" text-anchor="middle" font-size="9" fill="#5e5d59">永不相交</text>
+        <rect x="185" y="65" width="110" height="50" fill="rgba(74,124,150,0.05)" stroke="#e8e6dc" rx="6"/>
+        <text x="240" y="82" text-anchor="middle" font-size="9" fill="#5e5d59">若 T ⟂ L₁ 且 T ⟂ L₂</text><text x="240" y="100" text-anchor="middle" font-size="10" fill="#4a7c96" font-weight="600">则 L₁ ∥ L₂</text>
+      </svg>
+      <div class="illus-cap">垂直线交成直角 · 平行线永不相交 · 同垂直于一线则两线平行</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--blue)">📐 作图铁律</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--blue)"></span>用<b>直尺 + 三角尺</b>配合完成</div>
+        <div class="li"><span class="bullet" style="background:var(--blue)"></span><b>标注唯一性</b>：沿用原文字母，不可自行更改</div>
+      </div>
+    </div>
+
+    <div class="fold-section fold-mistakes">
+      <div class="fold-head" onclick="toggleFold(this)"><span class="fold-chevron">▶</span> ⚠️ 易错题（8道·含图形题）</div>
+      <div class="fold-body"><div class="fold-body-inner">
+
+        <div class="graph-quiz">
+          <div class="gq-body">
+            <div class="gq-svg">
+              <svg width="320" height="120" viewBox="0 0 320 120">
+                <text x="160" y="14" text-anchor="middle" font-size="11" fill="#5e5d59">画垂线——随手画 vs 用三角尺</text>
+                <!-- wrong -->
+                <text x="85" y="34" text-anchor="middle" font-size="10" fill="#b53333" font-weight="600">✗ 随手画（角度不准）</text>
+                <line x1="20" y1="100" x2="150" y2="100" stroke="#141413" stroke-width="2"/>
+                <line x1="85" y1="100" x2="85" y2="55" stroke="#b53333" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <circle cx="85" cy="100" r="3" fill="#b53333"/>
+                <!-- right -->
+                <text x="235" y="34" text-anchor="middle" font-size="10" fill="#5a8f5c" font-weight="600">✓ 三角尺画（90°准确）</text>
+                <line x1="170" y1="100" x2="300" y2="100" stroke="#141413" stroke-width="2"/>
+                <line x1="235" y1="100" x2="235" y2="55" stroke="#5a8f5c" stroke-width="2"/>
+                <rect x="235" y="86" width="14" height="14" fill="none" stroke="#5a8f5c" stroke-width="1.5"/>
+                <circle cx="235" cy="100" r="3" fill="#5a8f5c"/>
+              </svg>
+            </div>
+            <div class="gq-text">
+              <span class="err-item" style="border:none;padding:0"><b>1.</b> 随手画垂线，没用三角尺<br><span class="wrong">→ 看起来像垂直，角度实际不准</span><span class="right">✓ 必须用三角尺 + 直角标记</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="graph-quiz">
+          <div class="gq-body">
+            <div class="gq-svg">
+              <svg width="320" height="100" viewBox="0 0 320 100">
+                <text x="160" y="14" text-anchor="middle" font-size="11" fill="#5e5d59">"不相交的两条直线一定平行"——对吗？</text>
+                <!-- Two lines that look parallel but are in different planes? Hard to show in 2D. Show a counterexample with lines in different orientations -->
+                <text x="50" y="50" font-size="24" fill="#b53333">A</text>
+                <line x1="65" y1="40" x2="140" y2="40" stroke="#b53333" stroke-width="2"/>
+                <text x="145" y="48" font-size="14" fill="#b53333">L₁</text>
+                <text x="180" y="70" font-size="24" fill="#4a7c96">B</text>
+                <line x1="195" y1="70" x2="270" y2="50" stroke="#4a7c96" stroke-width="2"/>
+                <text x="275" y="52" font-size="14" fill="#4a7c96">L₂</text>
+                <text x="75" y="85" font-size="10" fill="#87867f">L₁在桌面(A)，L₂斜穿空中(B)——不相交也不平行！</text>
+              </svg>
+            </div>
+            <div class="gq-text">
+              <span class="err-item" style="border:none;padding:0"><b>2.</b> "不相交 = 平行"<br><span class="wrong">→ 忽略"同一平面内"前提</span><span class="right">✓ L₁在平面A、L₂在平面B，不相交但也不平行（异面直线）</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="err-item"><b>3.</b> 题目已标点A，自己改成点B<br><span class="wrong">→ 擅自更改原图标注</span><span class="right">✓ 严格遵守"标注唯一性"</span></div>
+        <div class="err-item"><b>4.</b> 画垂线时三角尺没贴紧直线<br><span class="wrong">→ 垂线不垂直</span><span class="right">✓ 三角尺直角边紧贴直线，另一条直角边画垂线</span></div>
+        <div class="err-item"><b>5.</b> "平行线间的距离有的地方远有的地方近"<br><span class="wrong">→ 对平行性质理解错误</span><span class="right">✓ 平行线间的<b>距离处处相等</b></span></div>
+        <div class="err-item"><b>6.</b> 混淆"垂直"和"竖直"<br><span class="wrong">→ 把竖直方向当成垂直</span><span class="right">✓ 垂直 = 两线交成直角（不一定是竖直）；竖直 = 铅锤方向</span></div>
+        <div class="err-item"><b>7.</b> 过一点画已知直线的平行线时，三角尺滑动时歪了<br><span class="wrong">→ 画出的线不平行</span><span class="right">✓ 直尺紧贴三角尺做轨道，平移时三角尺不能转动</span></div>
+        <div class="err-item"><b>8.</b> 认为"垂线段不一定是最近的"<br><span class="wrong">→ 认为斜线段可能更短</span><span class="right">✓ 从点到直线的所有线段中，<b>垂线段最短</b></span></div>
+
+      </div></div>
+    </div>
+
+    <div class="fold-section fold-test">
+      <div class="fold-head" onclick="toggleFold(this)"><span class="fold-chevron">▶</span> ✏️ 测试题（5道·含图形题·点击答案展开）</div>
+      <div class="fold-body"><div class="fold-body-inner">
+
+        <div class="graph-quiz">
+          <div class="gq-body">
+            <div class="gq-svg">
+              <svg width="280" height="180" viewBox="0 0 280 180">
+                <!-- Line AB horizontal, line CD sloping up, intersect at E -->
+                <line x1="30" y1="120" x2="250" y2="120" stroke="#141413" stroke-width="2.5"/>
+                <text x="260" y="124" font-size="13" fill="#141413" font-weight="600">A</text>
+                <text x="16" y="124" font-size="13" fill="#141413" font-weight="600">B</text>
+                <line x1="60" y1="160" x2="220" y2="40" stroke="#141413" stroke-width="2.5"/>
+                <text x="228" y="42" font-size="13" fill="#141413" font-weight="600">C</text>
+                <text x="44" y="168" font-size="13" fill="#141413" font-weight="600">D</text>
+                <!-- right angle mark at intersection (approx x=140, y=120) -->
+                <rect x="140" y="120" width="14" height="14" fill="none" stroke="#141413" stroke-width="1.2" transform="rotate(0 140 120)"/>
+                <!-- Intersection label -->
+                <text x="148" y="112" font-size="12" fill="#c96442" font-weight="600">E</text>
+                <!-- Question hint: right angle symbol -->
+                <text x="120" y="100" font-size="10" fill="#c96442"></text>
+              </svg>
+            </div>
+            <div class="gq-text">
+              <span class="q-num">1</span><b>看图判断</b>：直线AB和直线CD是什么关系？你根据什么判断的？<br>
+              <span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span>
+              <div class="ans-content">互相<b>垂直</b>。交于点E处有直角标记，说明两条直线相交成90°，因此 AB ⟂ CD。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="graph-quiz">
+          <div class="gq-body">
+            <div class="gq-svg">
+              <svg width="300" height="180" viewBox="0 0 300 180">
+                <!-- Three parallel lines -->
+                <line x1="20" y1="50" x2="280" y2="50" stroke="#141413" stroke-width="2"/>
+                <text x="288" y="54" font-size="12" fill="#141413" font-weight="600">L₁</text>
+                <line x1="20" y1="100" x2="280" y2="100" stroke="#141413" stroke-width="2"/>
+                <text x="288" y="104" font-size="12" fill="#141413" font-weight="600">L₂</text>
+                <line x1="20" y1="150" x2="280" y2="150" stroke="#141413" stroke-width="2"/>
+                <text x="288" y="154" font-size="12" fill="#141413" font-weight="600">L₃</text>
+                <!-- A transversal line crossing all three, with right angle at L1 -->
+                <line x1="100" y1="28" x2="180" y2="172" stroke="#c96442" stroke-width="1.8"/>
+                <text x="186" y="176" font-size="12" fill="#c96442" font-weight="600">T</text>
+                <!-- Right angle where T meets L1 (approx x=115, y=50) -->
+                <rect x="115" y="50" width="10" height="10" fill="none" stroke="#c96442" stroke-width="1"/>
+                <!-- Right angle where T meets L2 -->
+                <rect x="135" y="100" width="10" height="10" fill="none" stroke="#c96442" stroke-width="1"/>
+                <!-- Right angle where T meets L3 -->
+                <rect x="155" y="150" width="10" height="10" fill="none" stroke="#c96442" stroke-width="1"/>
+              </svg>
+            </div>
+            <div class="gq-text">
+              <span class="q-num">2</span><b>看图回答</b>：直线T分别与L₁、L₂、L₃相交于直角。那么 L₁、L₂、L₃ 之间是什么关系？为什么？<br>
+              <span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span>
+              <div class="ans-content">L₁ ∥ L₂ ∥ L₃，三者<b>互相平行</b>。因为：如果两条直线同时垂直于同一条直线，那么这两条直线互相平行。T ⟂ L₁、T ⟂ L₂、T ⟂ L₃，所以它们互相平行。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-item"><span class="q-num">3</span>判断："两条直线不相交，它们就一定平行。" 对吗？<br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content"><b>错。</b>必须强调"在同一平面内"。</div></div>
+        <div class="quiz-item"><span class="q-num">4</span>过直线L外一点P，能画几条与L平行的直线？几条与L垂直的？<br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">平行：<b>1条</b>；垂直：<b>1条</b>。</div></div>
+        <div class="quiz-item"><span class="q-num">5</span>点到直线的距离是指什么？<br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">从该点向直线作<b>垂线段</b>的长度。<b>垂线段最短。</b></div></div>
+
+      </div></div>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ==================== UNIT 5 ==================== -->
+<div class="unit">
+  <div class="unit-header" onclick="toggleUnit(this)">
+    <div class="dot" style="background:rgba(123,94,167,0.12);color:var(--purple)">五</div>
+    <div class="info">
+      <div class="label">Unit 5 · 灵活应用</div>
+      <div class="title">近似数、位置表示及综合应用</div>
+      <div class="note">数值处理 + 空间观念</div>
+    </div>
+    <span class="chevron">▶</span>
+  </div>
+  <div class="unit-body"><div class="unit-body-inner">
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--purple)">🔢 近似数求法（四种逻辑）</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--purple)"></span>① <b>四舍五入法</b>：看保留位的下一位，≤4舍、≥5入</div>
+        <div class="li"><span class="bullet" style="background:var(--purple)"></span>② <b>去尾法</b>：无论余数大小，一律舍去</div>
+        <div class="li"><span class="bullet" style="background:var(--purple)"></span>③ <b>进一法</b>：只要有余数，一律向高位进一</div>
+        <div class="li"><span class="bullet" style="background:var(--purple)"></span>④ <b>五舍六入法</b>：5及以下舍去，6及以上进一</div>
+        <div class="li"><span class="bullet" style="background:var(--purple)"></span>记忆口诀：<b>装车运货用进一，做衣分钱用去尾</b></div>
+      </div>
+    </div>
+
+    <div class="illus">
+      <svg width="500" height="120" viewBox="0 0 500 120">
+        <text x="250" y="14" text-anchor="middle" font-size="12" fill="#5e5d59" font-weight="600">四舍五入法：看保留位的下一位</text>
+        <line x1="20" y1="70" x2="480" y2="70" stroke="#141413" stroke-width="1.5"/>
+        <line x1="130" y1="70" x2="130" y2="78" stroke="#141413"/><text x="130" y="92" text-anchor="middle" font-size="10" fill="#87867f">5.7</text>
+        <line x1="250" y1="70" x2="250" y2="78" stroke="#141413"/><text x="250" y="92" text-anchor="middle" font-size="10" fill="#141413" font-weight="600">5.74</text>
+        <line x1="370" y1="70" x2="370" y2="78" stroke="#141413"/><text x="370" y="92" text-anchor="middle" font-size="10" fill="#87867f">5.8</text>
+        <!-- midpoint at 5.75 -->
+        <line x1="310" y1="62" x2="310" y2="78" stroke="#7b5ea7" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="310" y="106" text-anchor="middle" font-size="9" fill="#7b5ea7">5.75（中点）</text>
+        <!-- data point -->
+        <circle cx="250" cy="70" r="4" fill="#7b5ea7"/>
+        <text x="250" y="56" text-anchor="middle" font-size="10" fill="#7b5ea7" font-weight="600">保留一位小数→看百分位4<5→舍</text>
+        <!-- result -->
+        <text x="250" y="36" text-anchor="middle" font-size="12" fill="#141413" font-weight="700">5.738 ≈ 5.7</text>
+      </svg>
+      <div class="illus-cap">保留位下一位 < 5 则舍，≥5 则入</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--purple)">📍 位置表示与坐标</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--purple)"></span>原则：<b>"先横后纵"</b> → (横坐标, 纵坐标)</div>
+        <div class="li"><span class="bullet" style="background:var(--purple)"></span>读图前先确认每格代表的实际单位数值</div>
+      </div>
+    </div>
+
+    <div class="illus">
+      <svg width="440" height="170" viewBox="0 0 440 170">
+        <text x="220" y="14" text-anchor="middle" font-size="12" fill="#5e5d59" font-weight="600">坐标表示法：「先横后纵」→ (列, 行)</text>
+        <!-- mini grid -->
+        <line x1="50" y1="30" x2="50" y2="155" stroke="#141413" stroke-width="1.5"/><polygon points="46,36 50,30 54,36" fill="#141413"/>
+        <line x1="50" y1="155" x2="280" y2="155" stroke="#141413" stroke-width="1.5"/><polygon points="274,151 280,155 274,159" fill="#141413"/>
+        <!-- grid -->
+        <line x1="100" y1="30" x2="100" y2="155" stroke="#f0eee6"/><line x1="150" y1="30" x2="150" y2="155" stroke="#f0eee6"/><line x1="200" y1="30" x2="200" y2="155" stroke="#f0eee6"/><line x1="250" y1="30" x2="250" y2="155" stroke="#f0eee6"/>
+        <line x1="50" y1="75" x2="280" y2="75" stroke="#f0eee6"/><line x1="50" y1="115" x2="280" y2="115" stroke="#f0eee6"/>
+        <text x="100" y="168" text-anchor="middle" font-size="9" fill="#87867f">1</text><text x="150" y="168" text-anchor="middle" font-size="9" fill="#87867f">2</text><text x="200" y="168" text-anchor="middle" font-size="9" fill="#87867f">3</text><text x="250" y="168" text-anchor="middle" font-size="9" fill="#87867f">4</text>
+        <text x="40" y="78" text-anchor="end" font-size="9" fill="#87867f">1</text><text x="40" y="118" text-anchor="end" font-size="9" fill="#87867f">2</text>
+        <!-- point at (3, 1) -->
+        <circle cx="200" cy="155" r="5" fill="#c96442"/><text x="200" y="145" text-anchor="middle" font-size="12" fill="#c96442" font-weight="700">P</text>
+        <!-- annotation -->
+        <text x="180" y="140" text-anchor="end" font-size="10" fill="#c96442">(3, 1)</text>
+        <!-- guide lines -->
+        <line x1="200" y1="155" x2="200" y2="168" stroke="#c96442" stroke-width="0.5" stroke-dasharray="2,2"/>
+        <line x1="50" y1="155" x2="200" y2="155" stroke="#c96442" stroke-width="0.5" stroke-dasharray="2,2"/>
+        <!-- text -->
+        <text x="330" y="60" text-anchor="start" font-size="10" fill="#5e5d59">① 先看横轴（列）</text>
+        <text x="330" y="78" text-anchor="start" font-size="10" fill="#5e5d59">② 再看纵轴（行）</text>
+        <text x="330" y="100" text-anchor="start" font-size="11" fill="#141413" font-weight="700">→ 数对 (列, 行)</text>
+        <text x="330" y="125" text-anchor="start" font-size="10" fill="#7b5ea7">口诀：先横后纵</text>
+        <text x="330" y="143" text-anchor="start" font-size="10" fill="#7b5ea7">列前行后</text>
+      </svg>
+      <div class="illus-cap">点P在第3列第1行 → 用数对表示为 (3, 1)</div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title" style="border-color:var(--purple)">🏆 单循环赛逻辑</div>
+      <div class="topic-items">
+        <div class="li"><span class="bullet" style="background:var(--purple)"></span>n支队伍单循环 → 总场次 = <span class="formula">1+2+…+(n−1)</span></div>
+        <div class="li"><span class="bullet" style="background:var(--purple)"></span>12人：11+10+…+1 = 66场；8人：7+6+…+1 = 28场</div>
+      </div>
+    </div>
+
+    <div class="fold-section fold-mistakes">
+      <div class="fold-head" onclick="toggleFold(this)"><span class="fold-chevron">▶</span> ⚠️ 易错题（8道·含图形题）</div>
+      <div class="fold-body"><div class="fold-body-inner">
+
+        <div class="graph-quiz">
+          <div class="gq-body">
+            <div class="gq-svg">
+              <svg width="320" height="90" viewBox="0 0 320 90">
+                <text x="160" y="16" text-anchor="middle" font-size="11" fill="#5e5d59">四舍五入：3.456 保留两位小数 → 看第三位（千分位）</text>
+                <line x1="15" y1="50" x2="305" y2="50" stroke="#141413" stroke-width="1.5"/>
+                <!-- ticks -->
+                <line x1="55" y1="50" x2="55" y2="58" stroke="#141413"/><text x="55" y="72" text-anchor="middle" font-size="10" fill="#87867f">3.44</text>
+                <line x1="115" y1="50" x2="115" y2="58" stroke="#141413"/><text x="115" y="72" text-anchor="middle" font-size="10" fill="#141413" font-weight="600">3.45</text>
+                <line x1="175" y1="50" x2="175" y2="58" stroke="#141413"/>
+                <line x1="235" y1="50" x2="235" y2="62" stroke="#141413" stroke-width="2"/><text x="235" y="78" text-anchor="middle" font-size="11" fill="#141413" font-weight="700">3.46</text>
+                <line x1="295" y1="50" x2="295" y2="58" stroke="#141413"/><text x="295" y="72" text-anchor="middle" font-size="10" fill="#87867f">3.47</text>
+                <!-- midpoint 3.455 -->
+                <line x1="145" y1="46" x2="145" y2="54" stroke="#c96442" stroke-width="1" stroke-dasharray="3,2"/>
+                <!-- point at 3.456 -->
+                <circle cx="151" cy="50" r="4" fill="#c96442"/>
+                <text x="151" y="40" text-anchor="middle" font-size="10" fill="#c96442" font-weight="600">3.456</text>
+                <!-- annotation -->
+                <text x="145" y="62" text-anchor="middle" font-size="9" fill="#c96442">中点</text>
+                <text x="151" y="28" text-anchor="middle" font-size="9" fill="#c96442">6≥5</text>
+              </svg>
+            </div>
+            <div class="gq-text">
+              <span class="err-item" style="border:none;padding:0"><b>1.</b> 3.456 保留两位小数<br><span class="wrong">错解：3.45（没看千分位）</span><span class="right">✓ 千分位6 > 5，向前进1 → 3.46。数轴上3.456在3.455右边→进！</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="graph-quiz">
+          <div class="gq-body">
+            <div class="gq-svg">
+              <svg width="300" height="110" viewBox="0 0 300 110">
+                <text x="150" y="14" text-anchor="middle" font-size="11" fill="#5e5d59">坐标顺序：第3列第5行 = (3,5) 还是 (5,3)？</text>
+                <!-- wrong -->
+                <text x="75" y="36" text-anchor="middle" font-size="10" fill="#b53333" font-weight="600">✗ 先纵后横 → (5,3)</text>
+                <text x="50" y="62" font-size="18" fill="#b53333" font-family="monospace">(5 , 3)</text>
+                <text x="85" y="62" font-size="11" fill="#b53333">行在前 ❌</text>
+                <!-- right -->
+                <text x="225" y="36" text-anchor="middle" font-size="10" fill="#5a8f5c" font-weight="600">✓ 先横后纵 → (3,5)</text>
+                <text x="195" y="62" font-size="18" fill="#5a8f5c" font-family="monospace" font-weight="700">(3 , 5)</text>
+                <text x="235" y="62" font-size="11" fill="#5a8f5c" font-weight="600">列在前 ✓</text>
+                <text x="150" y="90" text-anchor="middle" font-size="11" fill="#5e5d59">记口诀：先横后纵，列前行后</text>
+              </svg>
+            </div>
+            <div class="gq-text">
+              <span class="err-item" style="border:none;padding:0"><b>2.</b> 第3列第5行写成(5,3)<br><span class="wrong">→ 先纵后横，顺序颠倒</span><span class="right">✓ "先横后纵" → 列在前行在后 → (3,5)</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="err-item"><b>3.</b> 混淆"去尾法"与"进一法"<br><span class="wrong">→ 做衣服剩布用进一法</span><span class="right">✓ 装油/坐车/运货→<b>进一法</b>；做衣服/分钱→<b>去尾法</b></span></div>
+        <div class="err-item"><b>4.</b> 求近似数后忘记写"≈"<br><span class="wrong">→ 3.456≈3.46 写成了 3.456=3.46</span><span class="right">✓ 近似值必须用<b>约等号 ≈</b>，不能用等号</span></div>
+        <div class="err-item"><b>5.</b> 保留到万位，看千位判断<br><span class="wrong">→ 看错位数：看了十万位或百位</span><span class="right">✓ 保留到某位→看它的<b>下一位</b></span></div>
+        <div class="err-item"><b>6.</b> 单循环赛：从0加到n-1？<br><span class="wrong">→ 10人→0+1+…+9=45</span><span class="right">✓ 10人→9+8+…+1=<b>45场</b>（从n-1加到1，不包含0）</span></div>
+        <div class="err-item"><b>7.</b> "五舍六入"和"四舍五入"搞混<br><span class="wrong">→ 四舍五入时5进位（当成五舍六入了）</span><span class="right">✓ 四舍五入：5及5以上进位；五舍六入：只有6及以上进位（考试默认"四舍五入"）</span></div>
+        <div class="err-item"><b>8.</b> 单循环赛场次计算：漏掉自己<br><span class="wrong">→ 5个人→5+4+3+2+1=15（多加了5）</span><span class="right">✓ 5个人→4+3+2+1=<b>10场</b>（自己不能和自己比）</span></div>
+
+      </div></div>
+    </div>
+
+    <div class="fold-section fold-test">
+      <div class="fold-head" onclick="toggleFold(this)"><span class="fold-chevron">▶</span> ✏️ 测试题（5道·含图形题·点击答案展开）</div>
+      <div class="fold-body"><div class="fold-body-inner">
+
+        <div class="graph-quiz">
+          <div class="gq-body">
+            <div class="gq-svg">
+              <svg width="280" height="240" viewBox="0 0 280 240">
+                <!-- grid -->
+                <rect x="40" y="10" width="220" height="200" fill="none" stroke="#e8e6dc" stroke-width="1"/>
+                <!-- vertical grid lines -->
+                <line x1="80" y1="10" x2="80" y2="210" stroke="#f0eee6" stroke-width="0.5"/><line x1="120" y1="10" x2="120" y2="210" stroke="#f0eee6"/><line x1="160" y1="10" x2="160" y2="210" stroke="#f0eee6"/><line x1="200" y1="10" x2="200" y2="210" stroke="#f0eee6"/><line x1="240" y1="10" x2="240" y2="210" stroke="#f0eee6"/>
+                <!-- horizontal grid lines -->
+                <line x1="40" y1="40" x2="260" y2="40" stroke="#f0eee6" stroke-width="0.5"/><line x1="40" y1="80" x2="260" y2="80" stroke="#f0eee6"/><line x1="40" y1="120" x2="260" y2="120" stroke="#f0eee6"/><line x1="40" y1="160" x2="260" y2="160" stroke="#f0eee6"/><line x1="40" y1="200" x2="260" y2="200" stroke="#f0eee6"/>
+                <!-- axes -->
+                <line x1="60" y1="5" x2="60" y2="210" stroke="#141413" stroke-width="2"/><polygon points="56,12 60,5 64,12" fill="#141413"/>
+                <line x1="40" y1="190" x2="265" y2="190" stroke="#141413" stroke-width="2"/><polygon points="258,186 265,190 258,194" fill="#141413"/>
+                <!-- labels -->
+                <text x="150" y="230" text-anchor="middle" font-size="11" fill="#5e5d59">横轴（列）</text>
+                <text x="20" y="110" text-anchor="middle" font-size="11" fill="#5e5d59" transform="rotate(-90 20 110)">纵轴（行）</text>
+                <!-- tick numbers: col 1-5, row 1-4 -->
+                <text x="80" y="208" text-anchor="middle" font-size="11" fill="#87867f">1</text><text x="120" y="208" text-anchor="middle" font-size="11" fill="#87867f">2</text><text x="160" y="208" text-anchor="middle" font-size="11" fill="#87867f">3</text><text x="200" y="208" text-anchor="middle" font-size="11" fill="#87867f">4</text><text x="240" y="208" text-anchor="middle" font-size="11" fill="#87867f">5</text>
+                <text x="50" y="174" text-anchor="end" font-size="11" fill="#87867f">1</text><text x="50" y="134" text-anchor="end" font-size="11" fill="#87867f">2</text><text x="50" y="94" text-anchor="end" font-size="11" fill="#87867f">3</text><text x="50" y="54" text-anchor="end" font-size="11" fill="#87867f">4</text>
+                <!-- Point A at (2,3) -->
+                <circle cx="120" cy="94" r="6" fill="#c96442"/>
+                <text x="120" y="82" text-anchor="middle" font-size="13" fill="#c96442" font-weight="700">A</text>
+                <!-- Point B at (4,1) -->
+                <circle cx="200" cy="174" r="6" fill="#4a7c96"/>
+                <text x="200" y="162" text-anchor="middle" font-size="13" fill="#4a7c96" font-weight="700">B</text>
+                <!-- Point C at (1,4) -->
+                <circle cx="80" cy="54" r="6" fill="#5a8f5c"/>
+                <text x="80" y="42" text-anchor="middle" font-size="13" fill="#5a8f5c" font-weight="700">C</text>
+              </svg>
+            </div>
+            <div class="gq-text">
+              <span class="q-num">1</span><b>看图写坐标</b>：分别写出上图中点 A、B、C 用数对表示的位置。<br>
+              <span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span>
+              <div class="ans-content">A <b>(2, 3)</b>&emsp;B <b>(4, 1)</b>&emsp;C <b>(1, 4)</b><br>关键是<b>先横后纵</b>——先看横轴（列），再看纵轴（行）。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-item"><span class="q-num">2</span>四舍五入：将<b>5.738</b>保留一位小数。<br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">看百分位 3 < 5 → 舍去 → <b>5.7</b></div></div>
+        <div class="quiz-item"><span class="q-num">3</span>8支球队单循环赛，共需赛多少场？<br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">7+6+5+4+3+2+1 = <b>28 场</b></div></div>
+        <div class="quiz-item"><span class="q-num">4</span>一桶油可装4瓶，现有30瓶油需要多少个桶？（用进一法）<br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">30÷4=7……2 → 7+1=<b>8个</b></div></div>
+        <div class="quiz-item"><span class="q-num">5</span>将 78432 四舍五入到千位。<br><span class="ans-toggle" onclick="this.nextElementSibling.classList.toggle('show')">▶ 查看答案</span><div class="ans-content">千位是8，看百位4<5 → <b>≈ 78000</b></div></div>
+
+      </div></div>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ==================== CHECKLIST ==================== -->
+<div class="checklist">
+  <h2>✅ 考前自查清单</h2>
+  <div class="chk-item"><input type="checkbox" id="c1" onchange="updateChk()"><label for="c1"><b>计算：</b>小数加减法是否严格列竖式并对齐了小数点？</label></div>
+  <div class="chk-item"><input type="checkbox" id="c2" onchange="updateChk()"><label for="c2"><b>补0：</b>比较小数或加减运算时，数位不足处补"0"了吗？</label></div>
+  <div class="chk-item"><input type="checkbox" id="c3" onchange="updateChk()"><label for="c3"><b>态度：</b>全程是否有侥幸口算行为？（牢记：严禁口算）</label></div>
+  <div class="chk-item"><input type="checkbox" id="c4" onchange="updateChk()"><label for="c4"><b>逻辑：</b>应用题是否先梳理并写出了核心数量关系？</label></div>
+  <div class="chk-item"><input type="checkbox" id="c5" onchange="updateChk()"><label for="c5"><b>作图：</b>统计图的标题、轴标签、数据点及单位是否完整？</label></div>
+  <div class="chk-item"><input type="checkbox" id="c6" onchange="updateChk()"><label for="c6"><b>几何：</b>作图是否保留原始字母？是否用了三角尺+直尺？</label></div>
+  <div class="chk-item"><input type="checkbox" id="c7" onchange="updateChk()"><label for="c7"><b>坐标：</b>位置表示是否遵循"先横后纵"？看清每格单位值了吗？</label></div>
+</div>
+
+</div>
+
+<footer class="footer">四年级数学 · 核心知识点复习指南 | 1→5 单元 · 38道易错题 + 24道测试题 · 18幅图解 · 可打印</footer>
+
+<script>
+function toggleUnit(hdr){ hdr.parentElement.classList.toggle('open'); }
+function toggleFold(hdr){ hdr.parentElement.classList.toggle('open'); }
+function updateChk(){
+  const all=document.querySelectorAll('.checklist input[type="checkbox"]');
+  const n=Array.from(all).filter(c=>c.checked).length;
+  const states=Array.from(all).map(c=>c.checked);
+  localStorage.setItem('math4_chk',JSON.stringify(states));
+}
+(function(){
+  const s=localStorage.getItem('math4_chk');
+  if(s){ JSON.parse(s).forEach((v,i)=>{
+    const cs=document.querySelectorAll('.checklist input[type="checkbox"]');
+    if(cs[i]) cs[i].checked=v;
+  });}
+})();
+</script>
+</body>
+</html>
